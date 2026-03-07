@@ -43,7 +43,7 @@ local common_group = vim.api.nvim_create_augroup('common', {clear = true})
 local spec_group = vim.api.nvim_create_augroup('lang_spec', {clear = true})
 
 vim.api.nvim_create_autocmd("FileType", {
-    pattern = { "python", "make", "sh", "cmake" },
+    pattern = { "python", "make", "sh", "cmake", "yaml", "toml" },
     callback = function(args)
         vim.keymap.set('v', '<leader>#', ':normal 0i#<esc>', { buffer = args.buf })
     end,
@@ -70,7 +70,7 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 vim.api.nvim_create_autocmd("FileType", {
-    pattern = { 'c', 'cpp' },
+    pattern = { 'c', 'cpp', 'rust' },
     callback = function(args)
         vim.keymap.set('v', '<leader>/*', '<esc>`<i/*<esc>`>i*/<esc>', { buffer = args.buf })
     end,
